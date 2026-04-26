@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AZ Spices & Herbs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body { font-family: Arial; margin: 0; background: #fff; color: #222; }
+header, nav, section, footer { text-align: center; padding: 20px; }
+nav { border-top:1px solid #eee; border-bottom:1px solid #eee; }
+nav a { margin: 0 10px; text-decoration:none; color:#222; }
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px; max-width:900px; margin:auto;
+}
+.card { border:1px solid #eee; padding:20px; border-radius:10px; }
+button {
+  padding:10px; border:1px solid #222; background:none; cursor:pointer;
+}
+
+#cart {
+  max-width:900px;
+  margin:20px auto;
+  border-top:1px solid #eee;
+  padding-top:20px;
+}
+
+.whatsapp {
+  display:inline-block;
+  margin-top:15px;
+  padding:12px 20px;
+  border:1px solid #25D366;
+  color:#25D366;
+  text-decoration:none;
+  border-radius:5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>AZ Spices & Herbs</h1>
+<p>Pure • Natural • Flavorful</p>
+</header>
+
+<nav>
+<a href="#products">Products</a>
+<a href="#cart">Cart</a>
+</nav>
+
+<section id="products">
+<h2>Products</h2>
+
+<div class="products">
+<div class="card">
+<h3>Black Pepper</h3>
+<p>20₪</p>
+<button onclick="addToCart('Black Pepper',20)">Add to Cart</button>
+</div>
+
+<div class="card">
+<h3>Turmeric</h3>
+<p>15₪</p>
+<button onclick="addToCart('Turmeric',15)">Add to Cart</button>
+</div>
+
+<div class="card">
+<h3>Mixed Herbs</h3>
+<p>18₪</p>
+<button onclick="addToCart('Mixed Herbs',18)">Add to Cart</button>
+</div>
+</div>
+
+</section>
+
+<section id="cart">
+<h2>Your Cart</h2>
+<ul id="cartItems"></ul>
+<p id="total"></p>
+
+<a id="whatsappBtn" class="whatsapp" target="_blank">
+Order via WhatsApp
+</a>
+</section>
+
+<footer>
+<p>© 2026 AZ Spices & Herbs</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(name, price) {
+  cart.push({name, price});
+  renderCart();
+}
+
+function renderCart() {
+  let list = document.getElementById("cartItems");
+  let total = 0;
+  list.innerHTML = "";
+
+  cart.forEach(item => {
+    total += item.price;
+    let li = document.createElement("li");
+    li.textContent = item.name + " - " + item.price + "₪";
+    list.appendChild(li);
+  });
+
+  document.getElementById("total").textContent = "Total: " + total + "₪";
+
+  let message = "Hello, I want to order:%0A";
+  cart.forEach(item => {
+    message += "- " + item.name + "%0A";
+  });
+  message += "Total: " + total + "₪";
+
+  let phone = "972587330017"; // CHANGE THIS
+  document.getElementById("whatsappBtn").href =
+    "https://wa.me/" + phone + "?text=" + message;
+}
+</script>
+
+</body>
+</html>
